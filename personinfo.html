@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,204 +14,443 @@
 
 <body>
 
-<canvas id="space" aria-hidden="true"></canvas>
-<div class="nebula"></div>
-<div class="cursor-glow" id="glow"></div>
+    <!-- SPACE BACKGROUND -->
+    <canvas id="space" aria-hidden="true"></canvas>
+    <div class="nebula"></div>
+    <div class="cursor-glow" id="glow"></div>
 
-<div class="site">
+    <div class="site">
 
-    <header>
-        <a href="index.html" class="logo">PORTFOLIO</a>
-        <div class="header-line"></div>
+        <!-- HEADER -->
+        <header>
 
-        <nav class="main-nav" aria-label="Main navigation">
-            <a href="index.html" class="nav-link">HOME</a>
-            <a href="personinfo.html" class="nav-link active"
-               aria-current="page">PERSONAL INFO</a>
-            <a href="achievements.html" class="nav-link">ACHIEVEMENTS</a>
-            <a href="acknowledgements.html" class="nav-link">ACKNOWLEDGEMENTS</a>
-        </nav>
-    </header>
+            <a href="index.html" class="logo">PORTFOLIO</a>
 
-    <main class="personal-page">
+            <div class="header-line"></div>
 
-        <!-- PAGE INTRO -->
-        <div class="page-intro">
-            <div class="section-top">
-                <span></span>
-                PERSONAL INFORMATION
-            </div>
+            <nav class="main-nav" aria-label="Main navigation">
 
-            <h2>A little more about me.</h2>
+                <a href="index.html" class="nav-link">
+                    HOME
+                </a>
 
-            <p>
-                A glimpse into my background, education, skills,
-                and the things that inspire me to keep learning.
-            </p>
-        </div>
+                <a href="personinfo.html"
+                   class="nav-link active"
+                   aria-current="page">
+                    PERSONAL INFO
+                </a>
 
-        <!-- MAIN INFORMATION GRID -->
-        <div class="personal-grid">
+                <a href="achievements.html" class="nav-link">
+                    ACHIEVEMENTS
+                </a>
 
-            <!-- ABOUT ME -->
-<section class="glass-card about-card">
-    <div class="card-heading">
-        <span class="info-number">01 /</span>
-        <h3>About Me</h3>
-    </div>
+                <a href="acknowledgements.html" class="nav-link">
+                    ACKNOWLEDGEMENTS
+                </a>
 
-    <div class="about-content">
+            </nav>
 
-        <div class="about-info">
-            <div class="info-item">
-                <span>NAME</span>
-                <p>Charmaine Busacay Bognadon</p>
-            </div>
+        </header>
 
-            <div class="info-item">
-                <span>GENDER</span>
-                <p>Female</p>
-            </div>
 
-            <div class="info-item">
-                <span>STATUS</span>
-                <p>Single</p>
-            </div>
+        <!-- PERSONAL INFORMATION -->
+        <main class="personal-page">
 
-            <div class="info-item">
-                <span>AGE</span>
-                <p>19</p>
-            </div>
+            <!-- PAGE TITLE -->
+            <section class="personal-intro">
 
-            <div class="info-item">
-                <span>BIRTHDAY</span>
-                <p>October 15, 2006</p>
-            </div>
-
-            <div class="info-item">
-                <span>ADDRESS</span>
-                <p>Purok 5, Kias, Baguio City</p>
-            </div>
-
-        </div>
-
-    </div>
-
-    <span class="background-symbol">✧</span>
-</section>
-
-            <!-- EDUCATION -->
-            <section class="glass-card education-card">
-
-                <div class="card-heading">
-                    <span class="info-number">02 /</span>
-                    <h3>Education</h3>
+                <div class="section-top">
+                    <span></span>
+                    PERSONAL INFORMATION
                 </div>
 
-                <div class="education-content">
-                    <span class="card-icon">⌘</span>
+                <h1>A little more about me.</h1>
 
-                    <span class="card-label">CURRENT EDUCATION</span>
+                <p>
+                    The person behind the portfolio — my interests, personality,
+                    aspirations, and the little things that make me who I am.
+                </p>
 
-                    <h4>University of the Cordilleras</h4>
+            </section>
 
-                    <p>
-                        2nd Year Bachelor of Science in Data Science
-                    </p>
 
-                    <div class="education-status">
-                        <span></span>
-                        UNDERGRADUATE SCHOOL
-                    </div>
+            <!-- INFORMATION AREA -->
+            <section class="personal-layout">
+
+
+                <!-- =========================================
+                     LEFT COLUMN
+                ========================================== -->
+
+                <div class="info-column left-column">
+
+                    <!-- BASIC INFORMATION -->
+                    <section class="info-card basic-card">
+
+                        <div class="card-title">
+                            <span>01 /</span>
+                            <h2>Basic Information</h2>
+                        </div>
+
+                        <div class="info-grid">
+
+                            <div>
+                                <label>FULL NAME</label>
+                                <p>Charmaine B. Bognadon</p>
+                            </div>
+
+                            <div>
+                                <label>BIRTHDAY</label>
+                                <p>October 15, 2006</p>
+                            </div>
+
+                            <div>
+                                <label>AGE</label>
+                                <p>20</p>
+                            </div>
+
+                            <div>
+                                <label>NATIONALITY</label>
+                                <p>Filipino</p>
+                            </div>
+
+                            <div>
+                                <label>STATUS</label>
+                                <p>Single</p>
+                            </div>
+
+                            <div>
+                                <label>OCCUPATION</label>
+                                <p>Student</p>
+                            </div>
+
+                            <div>
+                                <label>LANGUAGES</label>
+                                <p>English, Tagalog, Ilokano</p>
+                            </div>
+
+                            <div>
+                                <label>CURRENT PROGRAM</label>
+                                <p>BSDS</p>
+                            </div>
+
+                            <div>
+                                <label>SCHOOL</label>
+                                <p>University of the Cordilleras</p>
+                            </div>
+
+                            <div>
+                                <label>YEAR LEVEL</label>
+                                <p>1st Year</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- PHYSICAL PROFILE -->
+                    <section class="info-card physical-card">
+
+                        <div class="card-title">
+                            <span>02 /</span>
+                            <h2>Physical Profile</h2>
+                        </div>
+
+                        <div class="info-grid physical-grid">
+
+                            <div>
+                                <label>HEIGHT</label>
+                                <p>5'2 ft <small>(158 cm)</small></p>
+                            </div>
+
+                            <div>
+                                <label>WEIGHT</label>
+                                <p>47 kg</p>
+                            </div>
+
+                            <div>
+                                <label>BMI</label>
+                                <p>Normal</p>
+                            </div>
+
+                            <div>
+                                <label>BLOOD TYPE</label>
+                                <p>N/A</p>
+                            </div>
+
+                            <div>
+                                <label>EYE COLOR</label>
+                                <p>Dark Brown</p>
+                            </div>
+
+                            <div>
+                                <label>HAIR COLOR</label>
+                                <p>Black</p>
+                            </div>
+
+                            <div>
+                                <label>NATURAL HAIR</label>
+                                <p>Straight</p>
+                            </div>
+
+                            <div>
+                                <label>SKIN TONE</label>
+                                <p>Neutral Olive</p>
+                            </div>
+
+                            <div>
+                                <label>DOMINANT HAND</label>
+                                <p>Right</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- =========================================
+                     CENTER COLUMN
+                ========================================== -->
+
+                <div class="info-column center-column">
+
+                    <!-- CHARACTER -->
+                    <section class="info-card character-card">
+
+                        <div class="card-title">
+                            <span>03 /</span>
+                            <h2>Character</h2>
+                        </div>
+
+                        <div class="character-list">
+
+                            <div class="character-item">
+                                <label>STRENGTHS</label>
+                                <p>Creative, adaptable, cooperative</p>
+                            </div>
+
+                            <div class="character-item">
+                                <label>WEAKNESSES</label>
+                                <p>Forgetful, easily distracted</p>
+                            </div>
+
+                            <div class="character-item">
+                                <label>WHAT I'M KNOWN FOR</label>
+                                <p>Kindness, optimism</p>
+                            </div>
+
+                            <div class="character-item">
+                                <label>WHAT MATTERS MOST TO ME</label>
+                                <p>Growth, peace, purpose</p>
+                            </div>
+
+                            <div class="motto">
+                                <span>PERSONAL MOTTO</span>
+                                <p>“Keep going, no matter what.”</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- CAREER -->
+                    <section class="info-card career-card">
+
+                        <div class="card-title">
+                            <span>04 /</span>
+                            <h2>Career &amp; Aspirations</h2>
+                        </div>
+
+                        <div class="career-list">
+
+                            <div>
+                                <label>DREAM JOB</label>
+                                <p>Data Scientist / Engineering</p>
+                            </div>
+
+                            <div>
+                                <label>DREAM WORKPLACE</label>
+                                <p>Accenture, Oracle, Microsoft</p>
+                            </div>
+
+                            <div>
+                                <label>DREAM COUNTRY</label>
+                                <p>Switzerland</p>
+                            </div>
+
+                            <div>
+                                <label>DREAM HOME</label>
+                                <p>Cozy, peaceful, and surrounded by nature</p>
+                            </div>
+
+                            <div>
+                                <label>PLACES TO EXPLORE</label>
+                                <p>Japan, China, Europe</p>
+                            </div>
+
+                            <div>
+                                <label>THINGS I WANT TO EXPERIENCE</label>
+                                <p>Traveling, concerts, new cultures</p>
+                            </div>
+
+                            <div>
+                                <label>THINGS I WANT TO ACHIEVE</label>
+                                <p>Career success &amp; personal growth</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- =========================================
+                     RIGHT COLUMN
+                ========================================== -->
+
+                <div class="info-column right-column">
+
+                    <!-- FAVORITES -->
+                    <section class="info-card favorites-card">
+
+                        <div class="card-title">
+                            <span>05 /</span>
+                            <h2>Favorites</h2>
+                        </div>
+
+                        <div class="favorites-list">
+
+                            <div>
+                                <label>COLOR</label>
+                                <p>Purple</p>
+                            </div>
+
+                            <div>
+                                <label>FOOD</label>
+                                <p>Buttered Garlic Shrimp</p>
+                            </div>
+
+                            <div>
+                                <label>DRINK</label>
+                                <p>Chocolate drinks</p>
+                            </div>
+
+                            <div>
+                                <label>SONG</label>
+                                <p>O Sol e a Lua</p>
+                            </div>
+
+                            <div>
+                                <label>ARTIST</label>
+                                <p>Gigi Perez, Ado</p>
+                            </div>
+
+                            <div>
+                                <label>MOVIE</label>
+                                <p>Dead Poets Society</p>
+                            </div>
+
+                            <div>
+                                <label>BOOK</label>
+                                <p>A Good Girl's Guide to Murder</p>
+                            </div>
+
+                            <div>
+                                <label>ANIMAL</label>
+                                <p>Jellyfish</p>
+                            </div>
+
+                            <div>
+                                <label>FLOWER</label>
+                                <p>Lavender</p>
+                            </div>
+
+                            <div>
+                                <label>PLACE</label>
+                                <p>Boracay</p>
+                            </div>
+
+                            <div>
+                                <label>GAME</label>
+                                <p>Honkai Star Rail, Persona 3</p>
+                            </div>
+
+                            <div>
+                                <label>SEASON</label>
+                                <p>Fall / Autumn</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
                 </div>
 
             </section>
 
-            <!-- SKILLS -->
-            <section class="glass-card skills-card">
 
-                <div class="card-heading">
-                    <span class="info-number">03 /</span>
-                    <h3>Skills and Tools</h3>
-                </div>
+            <!-- =========================================
+                 BOTTOM ROW
+            ========================================== -->
 
-                <div class="skill-group">
-                    <span class="card-label">PROGRAMMING</span>
+            <section class="bottom-info">
 
-                    <div class="skill-tags">
-                        <span>Python</span>
-                        <span>Java</span>
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>SQL</span>
+                <!-- HOBBIES -->
+                <div class="bottom-card">
+
+                    <div class="bottom-heading">
+                        <span>06 /</span>
+                        <h2>Hobbies</h2>
                     </div>
+
+                    <div class="tag-list">
+
+                        <span>Casual playing video games</span>
+                        <span>Reading manga / manhwa</span>
+                        <span>Sketch drawing</span>
+                        <span>Indie animations &amp; anime</span>
+                        <span>Doomscrolling</span>
+
+                    </div>
+
                 </div>
 
-                <div class="skill-group">
-                    <span class="card-label">DESIGN AND PRODUCTIVITY</span>
 
-                    <div class="skill-tags">
+                <!-- SKILLS -->
+                <div class="bottom-card">
+
+                    <div class="bottom-heading">
+                        <span>07 /</span>
+                        <h2>Skills</h2>
+                    </div>
+
+                    <div class="tag-list">
+
                         <span>Canva</span>
-                        <span>VS Code</span>
-                        <span>Ibis Paint</span>
-                        <span>Capcut</span>
-                    </div>
-                </div>
+                        <span>Graphic Design</span>
+                        <span>Basic Video Editing</span>
+                        <span>Communication</span>
+                        <span>Teamwork</span>
+                        <span>Multitasking</span>
 
-            </section>
-
-            <!-- INTERESTS -->
-            <section class="glass-card interests-card">
-
-                <div class="card-heading">
-                    <span class="info-number">04 /</span>
-                    <h3>Areas of Interest</h3>
-                </div>
-
-                <div class="interest-list">
-
-                    <div class="interest-item">
-                        <span class="interest-icon">⌘</span>
-                        <div>
-                            <h4>Data Science</h4>
-                            <p>Exploring data, analysis, and technology.</p>
-                        </div>
-                    </div>
-
-                    <div class="interest-item">
-                        <span class="interest-icon">✧</span>
-                        <div>
-                            <h4>Web Development</h4>
-                            <p>Creating functional and appealing websites.</p>
-                        </div>
-                    </div>
-
-                    <div class="interest-item">
-                        <span class="interest-icon">☾</span>
-                        <div>
-                            <h4>UI Design</h4>
-                            <p>Exploring layouts and user interfaces.</p>
-                        </div>
                     </div>
 
                 </div>
 
             </section>
 
-        </div>
 
-        <!-- BOTTOM NOTE -->
-        <div class="personal-bottom">
-            <span>✦</span>
-            I think, therefore I am.
-            <span>✦</span>
-        </div>
+        </main>
 
-    </main>
+    </div>
 
-</div>
 
-<script src="js/script.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
 </html>

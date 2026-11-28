@@ -1,0 +1,708 @@
+/* =========================================================
+   ACHIEVEMENTS PAGE — RESPONSIVE CELESTIAL LAYOUT
+   Three school-level cards; no extra extracurricular card.
+========================================================= */
+
+:root {
+    --achievement-cyan: var(--cyan, #55e6f5);
+    --achievement-ink: #070b20;
+    --achievement-panel: rgba(8, 18, 32, .88);
+    --achievement-border: rgba(155, 232, 255, .20);
+    --achievement-text: #edf2ff;
+    --achievement-muted: rgba(210, 222, 240, .72);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+}
+
+/* Desktop/laptop: lock the page to the viewport. */
+@media (min-width: 851px) {
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .site {
+        height: 100dvh;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+}
+
+.achievement-page {
+    width: 100%;
+    max-width: 1500px;
+    height: calc(100dvh - 58px);
+    min-height: 0;
+    margin: 0 auto;
+    padding: clamp(8px, 1.4vh, 16px) clamp(18px, 4vw, 58px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.achievement-page .page-intro {
+    flex: 0 0 auto;
+    margin: 0 0 clamp(8px, 1.5vh, 16px);
+}
+
+.achievement-page .page-intro .section-top {
+    font-size: clamp(10px, .95vw, 13px);
+    letter-spacing: .14em;
+}
+
+.achievement-page .page-intro h2 {
+    margin: 5px 0 4px;
+    color: var(--achievement-text);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(21px, 2.15vw, 31px);
+    font-weight: 400;
+    line-height: 1.12;
+}
+
+.achievement-page .page-intro p {
+    margin: 0;
+    color: var(--achievement-muted);
+    font-size: clamp(10px, .9vw, 12px);
+    line-height: 1.35;
+}
+
+.achievement-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    gap: clamp(8px, 1vw, 14px);
+    align-items: stretch;
+}
+
+.achievement-page .glass-card {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    padding: clamp(10px, 1.1vw, 16px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--achievement-border);
+    border-radius: 5px;
+    background: linear-gradient(135deg, rgba(15, 27, 43, .88), rgba(5, 12, 23, .84));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .15), inset 0 1px 0 rgba(255,255,255,.025);
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.achievement-page .glass-card:hover {
+    border-color: rgba(0, 225, 255, .42);
+    box-shadow: 0 10px 30px rgba(0,0,0,.2), 0 0 20px rgba(0,225,255,.06);
+}
+
+.card-heading {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 10px;
+}
+
+.info-number {
+    color: var(--achievement-cyan);
+    font-family: 'DM Mono', monospace;
+    font-size: clamp(12px, 1vw, 14px);
+    white-space: nowrap;
+}
+
+.card-heading h3 {
+    margin: 0;
+    color: var(--achievement-text);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(16px, 1.35vw, 20px);
+    font-weight: 400;
+}
+
+.academic-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.academic-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.academic-details {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.academic-level {
+    display: block;
+    margin: 0 0 6px;
+    color: rgba(155, 232, 255, .82);
+    font-size: 10px;
+    letter-spacing: .14em;
+}
+
+.academic-details h4 {
+    margin: 0 0 7px;
+    color: var(--achievement-text);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(13px, 1.1vw, 16px);
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.achievement-list {
+    margin: 0;
+    padding-left: 16px;
+    color: rgba(220, 230, 245, .88);
+}
+
+.achievement-list li {
+    margin: 0 0 5px;
+    padding-left: 2px;
+    font-size: clamp(10px, .85vw, 12px);
+    line-height: 1.42;
+}
+
+.achievement-list li::marker {
+    color: var(--achievement-cyan);
+}
+
+.college-achievements {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.college-achievements li {
+    margin: 0;
+    line-height: 1.35;
+}
+
+.college-achievements strong,
+.additional-achievement strong {
+    display: block;
+    color: var(--achievement-text);
+    font-size: clamp(10px, .85vw, 12px);
+    font-weight: 500;
+    line-height: 1.38;
+}
+
+.award-result {
+    display: block;
+    margin-top: 2px;
+    color: var(--achievement-muted);
+    font-size: clamp(9px, .78vw, 11px);
+    line-height: 1.35;
+}
+
+.award-result.champion {
+    color: #e8d49b;
+}
+
+.additional-achievements {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 3px;
+}
+
+.additional-achievement {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+}
+
+.achievement-dot {
+    flex: 0 0 5px;
+    width: 5px;
+    height: 5px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: var(--achievement-cyan);
+}
+
+.school-involvement {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(155, 232, 255, .17);
+}
+
+.involvement-label {
+    display: block;
+    margin-bottom: 1px;
+    color: rgba(155, 232, 255, .84);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+}
+
+.involvement-item {
+    min-width: 0;
+    padding-left: 9px;
+    border-left: 2px solid rgba(0, 225, 255, .38);
+    transition: border-color .25s ease, padding-left .25s ease;
+}
+
+.involvement-item:hover {
+    padding-left: 12px;
+    border-left-color: var(--achievement-cyan);
+}
+
+.involvement-item h5 {
+    margin: 0 0 2px;
+    color: var(--achievement-text);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(12px, .95vw, 14px);
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.involvement-item p {
+    margin: 0;
+    color: var(--achievement-muted);
+    font-family: 'DM Mono', monospace;
+    font-size: clamp(9px, .76vw, 11px);
+    line-height: 1.35;
+}
+
+.college-card .school-involvement {
+    gap: 6px;
+    margin-top: 9px;
+    padding-top: 8px;
+}
+
+.college-card .involvement-item h5 {
+    font-size: clamp(11px, .9vw, 13px);
+}
+
+/* Certificate preview: the image fills the whole preview area.
+   The fullscreen lightbox still shows the complete, uncropped image. */
+.certificate-frame {
+    position: relative;
+    flex: 0 0 auto;
+    display: block;
+    width: 100%;
+    height: clamp(78px, 14vh, 118px);
+    min-height: 0;
+    margin: auto 0 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(155, 232, 255, .25);
+    border-radius: 4px;
+    background: rgba(5, 12, 23, .9);
+    box-shadow: 0 4px 14px rgba(0,0,0,.2);
+    cursor: zoom-in;
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.certificate-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: .94;
+    transition: transform .3s ease, opacity .3s ease;
+}
+
+.certificate-frame:hover {
+    border-color: var(--achievement-cyan);
+    box-shadow: 0 0 15px rgba(0,225,255,.13);
+}
+
+.certificate-frame:hover img {
+    opacity: 1;
+    transform: scale(1.035);
+}
+
+.certificate-frame:focus-visible {
+    outline: 2px solid var(--achievement-cyan);
+    outline-offset: 3px;
+}
+
+.achievement-symbol {
+    position: absolute;
+    right: 10px;
+    bottom: -25px;
+    color: rgba(155, 232, 255, .035);
+    font-size: 90px;
+    pointer-events: none;
+}
+
+/* Short laptop viewports: tighten vertical rhythm before content can overflow. */
+@media (min-width: 851px) and (max-height: 760px) {
+    .achievement-page {
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    .achievement-page .page-intro {
+        margin-bottom: 7px;
+    }
+
+    .achievement-page .page-intro h2 {
+        margin: 3px 0;
+        font-size: clamp(20px, 2vw, 25px);
+    }
+
+    .achievement-page .page-intro p {
+        font-size: 10px;
+    }
+
+    .achievement-grid {
+        gap: 8px;
+    }
+
+    .achievement-page .glass-card {
+        padding: 9px 11px;
+    }
+
+    .card-heading {
+        margin-bottom: 7px;
+    }
+
+    .academic-content {
+        gap: 6px;
+    }
+
+    .academic-details h4 {
+        margin-bottom: 5px;
+        font-size: 13px;
+    }
+
+    .achievement-list li {
+        margin-bottom: 3px;
+        font-size: 10px;
+    }
+
+    .college-achievements {
+        gap: 4px;
+    }
+
+    .college-achievements strong,
+    .additional-achievement strong {
+        font-size: 10px;
+    }
+
+    .award-result {
+        font-size: 9px;
+    }
+
+    .school-involvement {
+        gap: 6px;
+        margin-top: 8px;
+        padding-top: 7px;
+    }
+
+    .involvement-label {
+        font-size: 9px;
+    }
+
+    .involvement-item h5,
+    .college-card .involvement-item h5 {
+        font-size: 11px;
+    }
+
+    .involvement-item p {
+        font-size: 9px;
+    }
+
+    .certificate-frame {
+        height: clamp(62px, 12vh, 88px);
+    }
+}
+
+/* Compact laptop widths: preserve three columns with smaller gutters. */
+@media (min-width: 851px) and (max-width: 1100px) {
+    .achievement-page {
+        padding-right: 2.2vw;
+        padding-left: 2.2vw;
+    }
+
+    .achievement-grid {
+        gap: 8px;
+    }
+
+    .achievement-page .glass-card {
+        padding: 10px;
+    }
+
+    .card-heading h3 {
+        font-size: 16px;
+    }
+
+    .academic-details h4 {
+        font-size: 13px;
+    }
+}
+
+/* Tablet: two columns, then the college card spans the full row. */
+@media (max-width: 850px) {
+    html,
+    body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .site {
+        min-height: 100dvh;
+        height: auto;
+        overflow: visible;
+    }
+
+    .achievement-page {
+        height: auto;
+        min-height: calc(100dvh - 58px);
+        overflow: visible;
+        padding: 22px 4vw 28px;
+    }
+
+    .achievement-grid {
+        flex: none;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        gap: 12px;
+    }
+
+    .academic-card {
+        min-height: 350px;
+    }
+
+    .college-card {
+        grid-column: 1 / -1;
+        min-height: 330px;
+    }
+
+    .certificate-frame {
+        height: 110px;
+        margin-top: auto;
+    }
+}
+
+/* Mobile: one column with natural document scrolling. */
+@media (max-width: 600px) {
+    .achievement-page {
+        padding: 26px 5vw 24px;
+    }
+
+    .achievement-page .page-intro {
+        margin-bottom: 16px;
+    }
+
+    .achievement-page .page-intro h2 {
+        font-size: 25px;
+    }
+
+    .achievement-page .page-intro p {
+        font-size: 11px;
+    }
+
+    .achievement-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .elementary-card,
+    .highschool-card,
+    .college-card {
+        grid-column: 1;
+        min-height: 0;
+    }
+
+    .achievement-page .glass-card {
+        min-height: 0;
+        padding: 16px;
+    }
+
+    .card-heading h3 {
+        font-size: 18px;
+    }
+
+    .academic-details h4 {
+        font-size: 15px;
+    }
+
+    .achievement-list li,
+    .college-achievements strong,
+    .additional-achievement strong {
+        font-size: 11px;
+    }
+
+    .school-involvement {
+        margin-top: 12px;
+    }
+
+    .involvement-item h5,
+    .college-card .involvement-item h5 {
+        font-size: 13px;
+    }
+
+    .certificate-frame {
+        height: clamp(115px, 28vw, 165px);
+        margin-top: 12px;
+    }
+}
+
+/* Narrow phones. */
+@media (max-width: 380px) {
+    .achievement-page {
+        padding-right: 4vw;
+        padding-left: 4vw;
+    }
+
+    .achievement-page .glass-card {
+        padding: 13px;
+    }
+
+    .achievement-page .page-intro h2 {
+        font-size: 22px;
+    }
+}
+
+/* Fullscreen image preview — always displays the entire original image. */
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: rgba(2, 5, 15, .84);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.image-lightbox.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.lightbox-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 94vw;
+    max-height: 94dvh;
+    transform: scale(.96);
+    transition: transform .25s ease;
+}
+
+.image-lightbox.active .lightbox-content {
+    transform: scale(1);
+}
+
+.lightbox-content img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 92vw;
+    max-height: 84dvh;
+    object-fit: contain;
+    border: 1px solid rgba(155, 232, 255, .3);
+    border-radius: 5px;
+    background: rgba(5, 12, 23, .95);
+    box-shadow: 0 15px 60px rgba(0,0,0,.5), 0 0 25px rgba(0,225,255,.08);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    z-index: 1;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: #edf2ff;
+    background: rgba(15, 27, 43, .9);
+    border: 1px solid rgba(155, 232, 255, .3);
+    border-radius: 50%;
+    font-size: 29px;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.lightbox-close:hover {
+    color: var(--achievement-cyan);
+    border-color: var(--achievement-cyan);
+    box-shadow: 0 0 15px rgba(0,225,255,.2);
+    transform: rotate(90deg);
+}
+
+.lightbox-caption {
+    margin: 10px 0 0;
+    color: rgba(210, 222, 240, .7);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .06em;
+    text-align: center;
+}
+
+body.lightbox-open {
+    overflow: hidden !important;
+}
+
+@media (max-width: 600px) {
+    .image-lightbox {
+        padding: 14px;
+    }
+
+    .lightbox-content img {
+        max-width: 94vw;
+        max-height: 78dvh;
+    }
+
+    .lightbox-close {
+        top: 12px;
+        right: 12px;
+        width: 38px;
+        height: 38px;
+        font-size: 26px;
+    }
+
+    .lightbox-caption {
+        font-size: 9px;
+    }
+}

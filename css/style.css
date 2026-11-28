@@ -27,7 +27,15 @@ body {
     color: var(--ink);
     font-family: 'DM Mono', monospace;
     overflow-x: hidden;
-    background: linear-gradient(125deg, #010207, #030611, #09051a, #160619, #06101b, #010207);
+    background: linear-gradient(
+        125deg,
+        #010207,
+        #030611,
+        #09051a,
+        #160619,
+        #06101b,
+        #010207
+    );
     background-size: 400% 400%;
     animation: cosmicShift 19s ease-in-out infinite;
 }
@@ -49,10 +57,21 @@ a:focus-visible {
 }
 
 @keyframes cosmicShift {
-    0%, 100% { background-position: 0% 45%; }
-    25% { background-position: 75% 20%; }
-    50% { background-position: 100% 80%; }
-    75% { background-position: 20% 100%; }
+    0%, 100% {
+        background-position: 0% 45%;
+    }
+
+    25% {
+        background-position: 75% 20%;
+    }
+
+    50% {
+        background-position: 100% 80%;
+    }
+
+    75% {
+        background-position: 20% 100%;
+    }
 }
 
 /* ==================================================
@@ -75,11 +94,29 @@ a:focus-visible {
     pointer-events: none;
     opacity: .7;
     filter: blur(18px);
+
     background:
-        radial-gradient(ellipse at 18% 28%, rgba(38,35,145,.22), transparent 34%),
-        radial-gradient(ellipse at 78% 30%, rgba(105,15,115,.18), transparent 30%),
-        radial-gradient(ellipse at 66% 78%, rgba(125,18,95,.16), transparent 34%),
-        radial-gradient(ellipse at 30% 82%, rgba(15,48,105,.20), transparent 29%);
+        radial-gradient(
+            ellipse at 18% 28%,
+            rgba(38,35,145,.22),
+            transparent 34%
+        ),
+        radial-gradient(
+            ellipse at 78% 30%,
+            rgba(105,15,115,.18),
+            transparent 30%
+        ),
+        radial-gradient(
+            ellipse at 66% 78%,
+            rgba(125,18,95,.16),
+            transparent 34%
+        ),
+        radial-gradient(
+            ellipse at 30% 82%,
+            rgba(15,48,105,.20),
+            transparent 29%
+        );
+
     animation: nebula 24s ease-in-out infinite alternate;
 }
 
@@ -102,21 +139,35 @@ a:focus-visible {
         rgba(0,225,210,.05) 310deg,
         transparent 360deg
     );
+
     animation: auroraDrift 38s linear infinite;
 }
 
 .nebula::after {
-    background: radial-gradient(ellipse at 50% 50%, transparent 15%, rgba(2,5,19,.22) 72%);
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            transparent 15%,
+            rgba(2,5,19,.22) 72%
+        );
+
     animation: nebula 16s ease-in-out infinite alternate-reverse;
 }
 
 @keyframes nebula {
-    0% { transform: translate3d(-2%,1%,0) scale(1) rotate(-2deg); }
-    100% { transform: translate3d(3%,-2%,0) scale(1.12) rotate(3deg); }
+    0% {
+        transform: translate3d(-2%,1%,0) scale(1) rotate(-2deg);
+    }
+
+    100% {
+        transform: translate3d(3%,-2%,0) scale(1.12) rotate(3deg);
+    }
 }
 
 @keyframes auroraDrift {
-    to { transform: rotate(360deg) scale(1.08); }
+    to {
+        transform: rotate(360deg) scale(1.08);
+    }
 }
 
 .cursor-glow {
@@ -127,12 +178,14 @@ a:focus-visible {
     pointer-events: none;
     z-index: 20;
     border-radius: 50%;
+
     background: radial-gradient(
         circle,
         rgba(145,200,255,.08) 0%,
         rgba(145,150,255,.035) 32%,
         transparent 70%
     );
+
     mix-blend-mode: screen;
 }
 
@@ -192,7 +245,13 @@ header {
     flex: 1;
     height: 1px;
     margin: 0 28px;
-    background: linear-gradient(90deg, rgba(247,217,154,.25), rgba(155,232,255,.08), transparent);
+    background:
+        linear-gradient(
+            90deg,
+            rgba(247,217,154,.25),
+            rgba(155,232,255,.08),
+            transparent
+        );
 }
 
 .header-status {
@@ -272,7 +331,7 @@ nav {
     width: 100%;
     height: calc(100vh - 70px);
     display: grid;
-    grid-template-columns: 48% 52%;
+    grid-template-columns: 43% 57%;
     overflow: hidden;
 }
 
@@ -289,10 +348,19 @@ nav {
     isolation: isolate;
 }
 
+/* ==================================================
+   RESPONSIVE 9:16 PROFILE FRAME
+================================================== */
+
 .photo-wrap {
     position: relative;
-    width: min(30vw, 460px);
-    height: min(80vh, 800px);
+
+    /* 9:16 portrait ratio, sized from both screen width and height */
+    width: min(34vw, 380px, 42vh);
+    aspect-ratio: 9 / 16;
+    height: auto;
+    flex: 0 1 auto;
+
     z-index: 1;
     padding: 5px;
     border-radius: 30px;
@@ -312,6 +380,7 @@ nav {
 
     outline: 1px solid rgba(232,213,139,.35);
     outline-offset: 7px;
+
     overflow: visible;
 }
 
@@ -320,21 +389,23 @@ nav {
 .photo-wrap::before {
     content: "";
     position: absolute;
-    inset: -18px;
-    border-radius: 40px;
+    inset: -12px;
+    border-radius: 38px;
     border: 1px solid rgba(247,217,154,.5);
     box-shadow: 0 0 20px rgba(247,217,154,.15);
     pointer-events: none;
 }
 
-/* Image: contain keeps the full photo visible instead of cropping its top and bottom */
+/* Profile image */
 
 .photo-preview {
     position: relative;
     z-index: 1;
     display: block;
+
     width: 100%;
     height: 100%;
+    aspect-ratio: 9 / 16;
 
     object-fit: cover;
     object-position: center;
@@ -342,23 +413,6 @@ nav {
     border-radius: 24px;
     border: none;
     background: transparent;
-}
-
-.photo-wrap:focus-within {
-    outline-color: rgba(232,213,139,.55);
-}
-
-.photo-wrap .moon-ornament {
-    position: absolute;
-    right: -27px;
-    top: 4px;
-    z-index: 3;
-    color: #e8d58b;
-    font-size: 42px;
-    line-height: 1;
-    text-shadow: 0 0 8px rgba(232,213,139,.55), 0 0 18px rgba(198,162,255,.28);
-    transform: rotate(-18deg);
-    pointer-events: none;
 }
 
 /* Moon motif */
@@ -377,7 +431,9 @@ nav {
     color: var(--gold);
     font-family: serif;
     font-size: 48px;
+
     text-shadow: 0 0 18px rgba(247,217,154,.65);
+
     transform: rotate(-18deg);
 }
 
@@ -413,17 +469,50 @@ nav {
     animation: starPulse 2.8s ease-in-out infinite;
 }
 
-.star-one { top: 18%; left: 12%; font-size: 18px; }
-.star-two { top: 30%; right: 9%; color: var(--lav); font-size: 14px; animation-delay: .7s; }
-.star-three { bottom: 17%; left: 15%; font-size: 13px; animation-delay: 1.2s; }
-.star-four { bottom: 25%; right: 12%; color: var(--cyan); font-size: 24px; animation-delay: .4s; }
-
-@keyframes starPulse {
-    0%, 100% { opacity: .45; transform: scale(.8); }
-    50% { opacity: 1; transform: scale(1.15); }
+.star-one {
+    top: 18%;
+    left: 12%;
+    font-size: 18px;
 }
 
-/* Right content panel */
+.star-two {
+    top: 30%;
+    right: 9%;
+    color: var(--lav);
+    font-size: 14px;
+    animation-delay: .7s;
+}
+
+.star-three {
+    bottom: 17%;
+    left: 15%;
+    font-size: 13px;
+    animation-delay: 1.2s;
+}
+
+.star-four {
+    bottom: 25%;
+    right: 12%;
+    color: var(--cyan);
+    font-size: 24px;
+    animation-delay: .4s;
+}
+
+@keyframes starPulse {
+    0%, 100% {
+        opacity: .45;
+        transform: scale(.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* ==================================================
+   RIGHT CONTENT PANEL
+================================================== */
 
 .content-panel {
     position: relative;
@@ -479,7 +568,13 @@ nav {
     width: 90px;
     height: 1px;
     margin: 28px auto 18px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--gold),
+            transparent
+        );
     box-shadow: 0 0 10px rgba(247,217,154,.25);
 }
 
@@ -553,21 +648,54 @@ nav {
     stroke: rgba(155,232,255,.8);
 }
 
-.constellation-info { top: 7%; left: 6%; }
-.constellation-info .constellation-label { left: 0; bottom: 4px; }
+.constellation-info {
+    top: 7%;
+    left: 6%;
+}
 
-.constellation-achievements { top: 7%; right: 6%; }
-.constellation-achievements .constellation-label { right: 0; bottom: 4px; }
+.constellation-info .constellation-label {
+    left: 0;
+    bottom: 4px;
+}
 
-.constellation-home { bottom: 5%; left: 6%; }
-.constellation-home .constellation-label { left: 0; top: 4px; }
+.constellation-achievements {
+    top: 7%;
+    right: 6%;
+}
 
-.constellation-ack { bottom: 5%; right: 6%; }
-.constellation-ack .constellation-label { right: 0; top: 4px; }
+.constellation-achievements .constellation-label {
+    right: 0;
+    bottom: 4px;
+}
+
+.constellation-home {
+    bottom: 5%;
+    left: 6%;
+}
+
+.constellation-home .constellation-label {
+    left: 0;
+    top: 4px;
+}
+
+.constellation-ack {
+    bottom: 5%;
+    right: 6%;
+}
+
+.constellation-ack .constellation-label {
+    right: 0;
+    top: 4px;
+}
 
 @keyframes constellationTwinkle {
-    from { opacity: .45; }
-    to { opacity: 1; }
+    from {
+        opacity: .45;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 /* ==================================================
@@ -595,7 +723,14 @@ main {
     border-radius: 50%;
     pointer-events: none;
     z-index: 0;
-    background: radial-gradient(ellipse, rgba(99,126,255,.075), transparent 65%);
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(99,126,255,.075),
+            transparent 65%
+        );
+
     animation: cosmicBreath 8s ease-in-out infinite alternate;
 }
 
@@ -605,18 +740,35 @@ main {
     inset: 0;
     pointer-events: none;
     z-index: 0;
-    background: linear-gradient(115deg, transparent 20%, rgba(127,203,255,.025) 42%, rgba(202,150,255,.045) 50%, transparent 72%);
+
+    background:
+        linear-gradient(
+            115deg,
+            transparent 20%,
+            rgba(127,203,255,.025) 42%,
+            rgba(202,150,255,.045) 50%,
+            transparent 72%
+        );
+
     transform: translateX(-100%);
     animation: lightSweep 18s ease-in-out infinite;
 }
 
 @keyframes cosmicBreath {
-    to { transform: scale(1.35); opacity: .55; }
+    to {
+        transform: scale(1.35);
+        opacity: .55;
+    }
 }
 
 @keyframes lightSweep {
-    0%, 60% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
+    0%, 60% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
 }
 
 .hero-copy {
@@ -649,7 +801,12 @@ main {
     content: "";
     height: 1px;
     width: 30px;
-    background: linear-gradient(90deg, transparent, var(--cyan));
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--cyan)
+        );
 }
 
 .hero .eyebrow::after {
@@ -657,7 +814,10 @@ main {
 }
 
 @keyframes eyebrowGlow {
-    to { text-shadow: 0 0 18px rgba(155,232,255,.45); color: #d5f7ff; }
+    to {
+        text-shadow: 0 0 18px rgba(155,232,255,.45);
+        color: #d5f7ff;
+    }
 }
 
 h1,
@@ -709,7 +869,10 @@ p {
     text-transform: uppercase;
     text-decoration: none;
     cursor: pointer;
-    transition: background .25s, transform .25s, border .25s;
+    transition:
+        background .25s,
+        transform .25s,
+        border .25s;
 }
 
 .pill:hover {
@@ -755,11 +918,16 @@ p {
 }
 
 @keyframes pulse {
-    50% { opacity: .25; box-shadow: 0 0 2px var(--cyan); }
+    50% {
+        opacity: .25;
+        box-shadow: 0 0 2px var(--cyan);
+    }
 }
 
 @keyframes hintFloat {
-    50% { transform: translate(-50%, -5px); }
+    50% {
+        transform: translate(-50%, -5px);
+    }
 }
 
 .star-map {
@@ -770,10 +938,37 @@ p {
     overflow: hidden;
 }
 
-.c-about { width: 210px; height: 190px; left: 2.5%; top: 12%; color: var(--gold); }
-.c-achievements { width: 220px; height: 190px; right: 2.5%; top: 12%; color: var(--gold); }
-.c-thanks { width: 210px; height: 185px; right: 2.5%; bottom: 7%; color: var(--gold); }
-.c-home { width: 165px; height: 150px; left: 2.5%; bottom: 7%; color: var(--gold); }
+.c-about {
+    width: 210px;
+    height: 190px;
+    left: 2.5%;
+    top: 12%;
+    color: var(--gold);
+}
+
+.c-achievements {
+    width: 220px;
+    height: 190px;
+    right: 2.5%;
+    top: 12%;
+    color: var(--gold);
+}
+
+.c-thanks {
+    width: 210px;
+    height: 185px;
+    right: 2.5%;
+    bottom: 7%;
+    color: var(--gold);
+}
+
+.c-home {
+    width: 165px;
+    height: 150px;
+    left: 2.5%;
+    bottom: 7%;
+    color: var(--gold);
+}
 
 .constellation .star-core {
     fill: currentColor;
@@ -809,7 +1004,9 @@ p {
     stroke-linejoin: round;
     stroke-linecap: round;
     opacity: .12;
-    transition: opacity .5s, fill-opacity .5s;
+    transition:
+        opacity .5s,
+        fill-opacity .5s;
 }
 
 .constellation .label {
@@ -875,8 +1072,15 @@ p {
 }
 
 @keyframes rise {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .section-top {
@@ -921,11 +1125,22 @@ h2 {
 
 .glass-card {
     border: 1px solid rgba(145,180,220,.13);
-    background: linear-gradient(145deg, rgba(0,225,255,.035), rgba(130,65,180,.025));
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0,225,255,.035),
+            rgba(130,65,180,.025)
+        );
+
     padding: 26px;
     border-radius: 16px;
     min-height: 190px;
-    transition: transform .3s, border-color .3s, background .3s;
+
+    transition:
+        transform .3s,
+        border-color .3s,
+        background .3s;
+
     position: relative;
     overflow: hidden;
 }
@@ -1079,13 +1294,9 @@ footer {
 ================================================== */
 
 @media (max-width: 900px) {
-    .profile-home {
-        grid-template-columns: 44% 56%;
-    }
 
-    .photo-wrap {
-        width: 40vw;
-        height: 68vh;
+    .profile-home {
+        grid-template-columns: 42% 58%;
     }
 
     .constellation {
@@ -1097,7 +1308,14 @@ footer {
     }
 }
 
+/* Short screens */
+
 @media (max-height: 700px) {
+
+    .photo-wrap {
+        width: min(32vw, 40vh);
+    }
+
     header {
         height: 58px;
     }
@@ -1106,9 +1324,10 @@ footer {
         height: calc(100vh - 58px);
     }
 
-    .photo-wrap {
-        height: 58vh;
-    }
+    /*
+       Do NOT change the photo frame height here.
+       Its aspect ratio controls the height automatically.
+    */
 
     .profile-bio {
         margin-top: 16px;
@@ -1125,13 +1344,30 @@ footer {
 }
 
 @media (max-width: 760px) {
-    .c-about { left: 0; top: 7%; }
-    .c-achievements { right: 0; top: 7%; }
-    .c-home { left: 0; bottom: 4%; }
-    .c-thanks { right: 0; bottom: 4%; }
+
+    .c-about {
+        left: 0;
+        top: 7%;
+    }
+
+    .c-achievements {
+        right: 0;
+        top: 7%;
+    }
+
+    .c-home {
+        left: 0;
+        bottom: 4%;
+    }
+
+    .c-thanks {
+        right: 0;
+        bottom: 4%;
+    }
 }
 
 @media (max-width: 700px) {
+
     header {
         height: 72px;
         padding: 0 5vw;
@@ -1198,6 +1434,7 @@ footer {
 }
 
 @media (max-width: 680px) {
+
     .profile-home {
         min-height: calc(100vh - 72px);
     }
@@ -1209,6 +1446,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {

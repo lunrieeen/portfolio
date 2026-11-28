@@ -1,38 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b20">
-<title>Acknowledgements | Acknowledgements</title>
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<canvas id="space" aria-hidden="true"></canvas><div class="nebula"></div><div class="cursor-glow" id="glow"></div>
-<div class="site">
-<header>
-        <a href="index.html" class="logo">PORTFOLIO</a>
-        <div class="header-line"></div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b20">
+    <title>Acknowledgements | Portfolio</title>
 
-        <nav class="main-nav" aria-label="Main navigation">
-        <a href="index.html" class="nav-link">HOME</a>
-        <a href="personinfo.html" class="nav-link">PERSONAL INFO</a>
-        <a href="achievements.html" class="nav-link">ACHIEVEMENTS</a>
-        <a href="acknowledgements.html" class="nav-link active"
-          aria-current="page">ACKNOWLEDGEMENTS</a>
-    </nav>
-    </header>
-<main><section class="construction visible">
-      <div class="construction-inner">
-        <div class="construction-mark">✧</div>
-        <div class="eyebrow">Acknowledgements</div>
-        <h1>With gratitude</h1>
-        <p>This is where you can thank the people who supported and inspired you.</p>
-        <a class="pill primary" href="index.html">Back to Home ↗</a>
-      </div>
-    </section></main>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite">A little wonder is on its way ✦</div>
-<script src="js/script.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ackn.css">
+</head>
+
+<body>
+    <canvas id="space" aria-hidden="true"></canvas>
+    <div class="nebula"></div>
+    <div class="cursor-glow" id="glow"></div>
+
+    <div class="site">
+        <header>
+            <a href="index.html" class="logo">PORTFOLIO</a>
+            <div class="header-line"></div>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="index.html" class="nav-link">HOME</a>
+                <a href="personinfo.html" class="nav-link">PERSONAL INFO</a>
+                <a href="achievements.html" class="nav-link">ACHIEVEMENTS</a>
+                <a href="acknowledgements.html"
+                   class="nav-link active"
+                   aria-current="page">ACKNOWLEDGEMENTS</a>
+            </nav>
+        </header>
+
+        <main class="acknowledgement-page">
+            <section class="ack-intro">
+                <div class="section-top">
+                    <span></span>
+                    THE PEOPLE BEHIND MY JOURNEY
+                </div>
+                <h1>People I Am Thankful For</h1>
+                <p>To the people whose love, support, and friendship make every milestone meaningful.</p>
+            </section>
+
+            <section class="ack-grid" aria-label="People I am thankful for">
+                <!-- MOTHER -->
+                <article class="ack-card mother-card">
+                    <div class="ack-photo">
+                        <img src="imgs/Mother.jpeg" alt="My mother" loading="eager">
+                    </div>
+                    <div class="ack-copy">
+                        <span class="ack-number">01 / FAMILY</span>
+                        <h2>My Mother</h2>
+                        <p>For your endless love, sacrifices, and strength.</p>
+                    </div>
+                </article>
+
+                <!-- FATHER -->
+                <article class="ack-card father-card">
+                    <div class="ack-photo">
+                        <img src="imgs/Father.jpeg" alt="My father" loading="eager">
+                    </div>
+                    <div class="ack-copy">
+                        <span class="ack-number">02 / FAMILY</span>
+                        <h2>My Father</h2>
+                        <p>For your guidance, hard work, and constant support.</p>
+                    </div>
+                </article>
+
+                <!-- SIBLING -->
+                <article class="ack-card sibling-card">
+                    <div class="ack-photo">
+                        <img src="imgs/Sibling.jpeg" alt="My sibling" loading="eager">
+                    </div>
+                    <div class="ack-copy">
+                        <span class="ack-number">03 / FAMILY</span>
+                        <h2>My Sibling</h2>
+                        <p>For the laughter, memories, and always being there.</p>
+                    </div>
+                </article>
+
+                <!-- FRIENDS SLIDESHOW -->
+                <article class="ack-card friends-card">
+                    <div class="ack-photo friends-photo">
+                        <div class="friend-slides" aria-label="Photos of my friends">
+                            <img class="friend-slide active" src="imgs/Friend1.jpeg" alt="My friends — photo 1" loading="eager">
+                            <img class="friend-slide" src="imgs/Friend2.jpeg" alt="My friends — photo 2" loading="lazy">
+                            <img class="friend-slide" src="imgs/Friend3.JPG" alt="My friends — photo 3" loading="lazy">
+                            <img class="friend-slide" src="imgs/Friend4.jpg" alt="My friends — photo 4" loading="lazy">
+                        </div>
+                        <div class="slide-indicators" aria-hidden="true">
+                            <span class="active"></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                    <div class="ack-copy">
+                        <span class="ack-number">04 / FRIENDSHIP</span>
+                        <h2>My Friends</h2>
+                        <p>For the friendship, memories, and making every moment brighter.</p>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const slides = Array.from(document.querySelectorAll(".friend-slide"));
+        const dots = Array.from(document.querySelectorAll(".slide-indicators span"));
+
+        if (slides.length < 2) return;
+
+        let current = 0;
+        let timer;
+
+        function showSlide(index) {
+            slides[current].classList.remove("active");
+            dots[current]?.classList.remove("active");
+
+            current = index;
+
+            slides[current].classList.add("active");
+            dots[current]?.classList.add("active");
+        }
+
+        function startSlideshow() {
+            timer = window.setInterval(() => {
+                showSlide((current + 1) % slides.length);
+            }, 3000);
+        }
+
+        const friendsCard = document.querySelector(".friends-card");
+        if (friendsCard) {
+            friendsCard.addEventListener("mouseenter", () => window.clearInterval(timer));
+            friendsCard.addEventListener("mouseleave", startSlideshow);
+            friendsCard.addEventListener("focusin", () => window.clearInterval(timer));
+            friendsCard.addEventListener("focusout", startSlideshow);
+        }
+
+        startSlideshow();
+    });
+    </script>
 </body>
 </html>

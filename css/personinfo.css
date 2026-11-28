@@ -1,416 +1,661 @@
 
 /* ==================================================
-   PERSONAL INFO
-   ONE-SCREEN CELESTIAL LAYOUT
+   PERSONAL INFORMATION
+   CELESTIAL INFORMATION DASHBOARD
 ================================================== */
 
 .personal-page {
     width: 100%;
-    max-width: 1200px;
-    height: calc(100vh - 100px);
-    min-height: 0;
+    height: calc(100vh - 70px);
+    max-width: 1500px;
     margin: 0 auto;
-    padding: 22px 4vw 14px;
+
+    padding:
+        clamp(14px, 2vh, 24px)
+        clamp(25px, 4vw, 60px)
+        clamp(12px, 1.5vh, 20px);
+
     box-sizing: border-box;
 
     display: flex;
     flex-direction: column;
-    justify-content: center;
+
     overflow: hidden;
 }
 
+
 /* ==================================================
-   INTRODUCTION
+   PAGE INTRO
 ================================================== */
 
-.page-intro {
+.personal-intro {
     flex-shrink: 0;
-    margin-bottom: 16px;
+    margin-bottom: clamp(8px, 1.2vh, 14px);
 }
 
-.page-intro .section-top {
-    font-size: 14px;
-    letter-spacing: .14em;
+.personal-intro .section-top {
+    font-size: clamp(9px, .7vw, 12px);
+    letter-spacing: .16em;
+    color: var(--cyan);
 }
 
-.page-intro h2 {
+.personal-intro h1 {
     font-family: 'Playfair Display', serif;
-    font-size: 34px;
+    font-size: clamp(22px, 1.8vw, 29px);
     font-weight: 400;
     line-height: 1.2;
     color: #f2f5ff;
-    margin: 12px 0 8px;
+
+    margin: 5px 0 4px;
 }
 
-.page-intro p {
-    font-size: 14px;
-    line-height: 1.5;
-    color: rgba(210, 222, 240, .65);
+.personal-intro p {
+    max-width: 650px;
+    font-size: clamp(10px, .75vw, 12px);
+    line-height: 1.45;
+    color: rgba(210, 222, 240, .6);
     margin: 0;
 }
 
+
 /* ==================================================
-   MAIN GRID
+   MAIN INFORMATION LAYOUT
 ================================================== */
 
-.personal-grid {
-    display: grid;
-    grid-template-columns: 1.15fr .85fr;
-    grid-template-rows: 1fr 1fr;
-    gap: 15px;
+.personal-layout {
     flex: 1;
     min-height: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        1.08fr
+        .92fr
+        1fr;
+
+    gap: clamp(9px, 1vw, 15px);
+
+    overflow: hidden;
 }
+
+
+/* ==================================================
+   COLUMNS
+================================================== */
+
+.info-column {
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: clamp(9px, 1vw, 15px);
+}
+
 
 /* ==================================================
    GLASS CARD DESIGN
 ================================================== */
 
-.personal-page .glass-card {
+.info-card {
     position: relative;
+
     min-width: 0;
     min-height: 0;
+
+    padding:
+        clamp(11px, 1.2vh, 17px)
+        clamp(13px, 1.2vw, 20px);
+
     box-sizing: border-box;
     overflow: hidden;
-
-    padding: 15px 19px;
 
     background:
         linear-gradient(
             135deg,
             rgba(15, 27, 43, .78),
-            rgba(5, 12, 23, .75)
+            rgba(5, 12, 23, .72)
         );
 
-    border: 1px solid rgba(155, 232, 255, .15);
-    border-radius: 5px;
+    border: 1px solid rgba(155, 232, 255, .14);
+    border-radius: 6px;
 
     box-shadow:
-        0 10px 30px rgba(0, 0, 0, .15),
+        0 8px 25px rgba(0, 0, 0, .16),
         inset 0 1px 0 rgba(255, 255, 255, .025);
 
-    transition: .3s ease;
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease,
+        transform .3s ease;
 }
 
-.personal-page .glass-card:hover {
-    border-color: rgba(0, 225, 255, .4);
+.info-card:hover {
+    border-color: rgba(0, 225, 255, .35);
 
     box-shadow:
         0 10px 30px rgba(0, 0, 0, .2),
-        0 0 20px rgba(0, 225, 255, .06);
+        0 0 20px rgba(0, 225, 255, .055);
 
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 }
+
 
 /* ==================================================
    CARD HEADINGS
 ================================================== */
 
-.card-heading {
+.card-title {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 12px;
+    gap: 9px;
+
+    margin-bottom: clamp(8px, 1vh, 13px);
+
+    flex-shrink: 0;
 }
 
-.info-number {
-    font-size: 14px;
+.card-title span {
+    font-size: clamp(9px, .7vw, 12px);
     color: var(--cyan);
-    opacity: .8;
-    white-space: nowrap;
+    opacity: .75;
+    letter-spacing: .04em;
 }
 
-.card-heading h3 {
+.card-title h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 19px;
+    font-size: clamp(15px, 1.15vw, 18px);
     font-weight: 400;
+    line-height: 1.2;
     color: #edf2ff;
     margin: 0;
 }
 
-.card-label {
-    display: block;
-    font-size: 12px;
-    letter-spacing: .09em;
-    color: rgba(155, 232, 255, .65);
-    line-height: 1.4;
-}
 
 /* ==================================================
-   ABOUT ME
+   INFORMATION LABELS
 ================================================== */
 
-.about-card {
-    grid-column: 1;
-    grid-row: 1;
-    min-height: 280px;
-}
-
-.about-content {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-}
-
-.about-info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 22px;
-    row-gap: 13px;
-}
-
-.info-item {
-    min-width: 0;
-}
-
-.info-item span {
+.info-card label {
     display: block;
-    font-size: 10px;
-    letter-spacing: .12em;
-    color: rgba(155, 232, 255, .7);
+
+    font-size: clamp(8px, .62vw, 10px);
+    line-height: 1.2;
+    letter-spacing: .1em;
+
+    color: rgba(155, 232, 255, .58);
+
     margin-bottom: 4px;
 }
 
-.info-item p {
-    font-size: 12px;
-    line-height: 1.4;
-    color: rgba(225, 232, 247, .9);
+
+/* ==================================================
+   INFORMATION VALUES
+================================================== */
+
+.info-card p {
+    font-size: clamp(10px, .78vw, 12px);
+    line-height: 1.35;
+
+    color: rgba(230, 235, 247, .88);
+
     margin: 0;
     overflow-wrap: anywhere;
 }
 
-.background-symbol {
-    position: absolute;
-    right: 20px;
-    bottom: -30px;
-    font-size: 115px;
-    color: rgba(155, 232, 255, .035);
-    pointer-events: none;
-}
 
 /* ==================================================
-   EDUCATION
+   BASIC INFORMATION
 ================================================== */
 
-.education-card {
-    grid-column: 2;
-    grid-row: 1;
+.basic-card {
+    flex: 1.2;
 }
 
-.education-content {
-    position: relative;
+.basic-card .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    column-gap: clamp(12px, 1.2vw, 22px);
+    row-gap: clamp(7px, 1vh, 13px);
 }
 
-.card-icon {
+.basic-card .info-grid > div {
+    min-width: 0;
+}
+
+
+/* ==================================================
+   PHYSICAL PROFILE
+================================================== */
+
+.physical-card {
+    flex: .8;
+}
+
+.physical-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    column-gap: clamp(12px, 1.2vw, 20px);
+    row-gap: clamp(7px, 1vh, 11px);
+}
+
+
+/* ==================================================
+   CHARACTER
+================================================== */
+
+.character-card {
+    flex: 1;
+}
+
+.character-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: clamp(7px, .9vh, 12px);
+}
+
+.character-item {
+    min-width: 0;
+}
+
+.motto {
+    margin-top: auto;
+    padding-top: clamp(8px, 1vh, 13px);
+
+    border-top: 1px solid rgba(155, 232, 255, .1);
+}
+
+.motto span {
     display: block;
-    color: var(--cyan);
-    font-size: 23px;
-    margin-bottom: 9px;
+
+    font-size: clamp(8px, .6vw, 10px);
+    letter-spacing: .1em;
+
+    color: rgba(232, 213, 139, .65);
+
+    margin-bottom: 4px;
 }
 
-.education-content h4 {
+.motto p {
     font-family: 'Playfair Display', serif;
-    font-size: 15px;
-    font-weight: 400;
+    font-size: clamp(11px, .85vw, 14px);
+    color: rgba(238, 235, 220, .85);
+}
+
+
+/* ==================================================
+   CAREER AND ASPIRATIONS
+================================================== */
+
+.career-card {
+    flex: 1;
+}
+
+.career-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    column-gap: clamp(12px, 1.2vw, 20px);
+    row-gap: clamp(7px, .8vh, 11px);
+}
+
+.career-list > div {
+    min-width: 0;
+}
+
+.career-list > div:nth-child(4),
+.career-list > div:nth-child(6),
+.career-list > div:nth-child(7) {
+    grid-column: span 2;
+}
+
+
+/* ==================================================
+   FAVORITES
+   SINGLE VERTICAL LIST
+================================================== */
+
+.right-column {
+    min-height: 0;
+}
+
+.favorites-card {
+    height: 100%;
+    overflow: hidden;
+}
+
+.favorites-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: clamp(5px, .8vh, 9px);
+
+    padding-right: 3px;
+}
+
+.favorites-list > div {
+    min-width: 0;
+}
+
+.favorites-list label {
+    font-size: clamp(8px, .62vw, 10px);
+    margin-bottom: 2px;
+}
+
+.favorites-list p {
+    font-size: clamp(10px, .8vw, 12px);
     line-height: 1.3;
-    color: #edf2ff;
-    margin: 7px 0 5px;
 }
 
-.education-content p {
-    font-size: 12px;
-    line-height: 1.4;
-    color: rgba(200, 215, 235, .65);
-    margin: 0;
+
+/* ==================================================
+   BOTTOM INFORMATION
+================================================== */
+
+.bottom-info {
+    flex-shrink: 0;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: clamp(9px, 1vw, 15px);
+
+    margin-top: clamp(9px, 1vh, 14px);
+
+    min-height: 0;
 }
 
-.education-status {
+.bottom-card {
+    min-width: 0;
+
+    padding:
+        clamp(9px, 1vh, 13px)
+        clamp(13px, 1.2vw, 19px);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(15, 27, 43, .7),
+            rgba(5, 12, 23, .66)
+        );
+
+    border: 1px solid rgba(155, 232, 255, .12);
+    border-radius: 6px;
+}
+
+.bottom-heading {
     display: flex;
     align-items: center;
     gap: 9px;
-    margin-top: 12px;
 
-    font-size: 11px;
-    letter-spacing: .07em;
-    color: rgba(155, 232, 255, .65);
+    margin-bottom: 7px;
 }
 
-.education-status span {
-    width: 7px;
-    height: 7px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: var(--cyan);
-    box-shadow: 0 0 9px var(--cyan);
+.bottom-heading span {
+    font-size: clamp(8px, .65vw, 11px);
+    color: var(--cyan);
+    opacity: .75;
 }
+
+.bottom-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(14px, 1vw, 16px);
+    font-weight: 400;
+    color: #edf2ff;
+    margin: 0;
+}
+
 
 /* ==================================================
-   SKILLS
+   HOBBIES AND SKILLS TAGS
 ================================================== */
 
-.skills-card {
-    grid-column: 1;
-    grid-row: 2;
-}
-
-.skill-group {
-    margin-top: 9px;
-}
-
-.skill-tags {
+.tag-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 7px;
+    gap: 5px;
 }
 
-.skill-tags span {
-    padding: 5px 9px;
+.tag-list span {
+    display: inline-block;
 
-    border: 1px solid rgba(155, 232, 255, .2);
+    padding:
+        4px
+        clamp(7px, .7vw, 10px);
+
+    border: 1px solid rgba(155, 232, 255, .15);
     border-radius: 3px;
 
-    background: rgba(0, 225, 255, .035);
-    color: #c6d9ed;
+    background: rgba(0, 225, 255, .025);
 
-    font-size: 12px;
-    line-height: 1.3;
+    color: rgba(215, 225, 240, .78);
+
+    font-size: clamp(8px, .65vw, 10px);
+    line-height: 1.2;
 
     transition: .25s ease;
 }
 
-.skill-tags span:hover {
+.tag-list span:hover {
+    color: var(--cyan);
     border-color: var(--cyan);
-    color: var(--cyan);
-    background: rgba(0, 225, 255, .08);
-    box-shadow: 0 0 12px rgba(0, 225, 255, .08);
+
+    background: rgba(0, 225, 255, .06);
+
+    box-shadow: 0 0 10px rgba(0, 225, 255, .06);
 }
 
-/* ==================================================
-   INTERESTS
-================================================== */
-
-.interests-card {
-    grid-column: 2;
-    grid-row: 2;
-}
-
-.interest-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.interest-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-}
-
-.interest-icon {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 27px;
-    height: 27px;
-    flex-shrink: 0;
-
-    color: var(--cyan);
-    border: 1px solid rgba(155, 232, 255, .18);
-    border-radius: 4px;
-
-    font-size: 15px;
-}
-
-.interest-item h4 {
-    font-family: 'Playfair Display', serif;
-    font-size: 14px;
-    font-weight: 400;
-    color: #edf2ff;
-    margin: 0 0 3px;
-}
-
-.interest-item p {
-    font-size: 12px;
-    line-height: 1.4;
-    color: rgba(200, 215, 235, .6);
-    margin: 0;
-}
-
-/* ==================================================
-   BOTTOM MESSAGE
-================================================== */
-
-.personal-bottom {
-    flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-
-    margin-top: 12px;
-
-    font-family: 'Playfair Display', serif;
-    font-size: 14px;
-    color: rgba(205, 220, 240, .65);
-}
-
-.personal-bottom span {
-    color: var(--gold);
-}
 
 /* ==================================================
    LAPTOP RESPONSIVENESS
+   SHORT SCREENS
 ================================================== */
 
-@media (max-height: 750px) and (min-width: 701px) {
+@media (max-height: 800px) and (min-width: 701px) {
 
     .personal-page {
         padding-top: 10px;
+        padding-bottom: 9px;
+    }
+
+    .personal-intro {
+        margin-bottom: 9px;
+    }
+
+    .personal-intro h1 {
+        font-size: clamp(22px, 1.8vw, 27px);
+    }
+
+    .personal-intro p {
+        font-size: 10px;
+    }
+
+    .info-card {
+        padding: 10px 13px;
+    }
+
+    .card-title {
+        margin-bottom: 7px;
+    }
+
+    .basic-card .info-grid,
+    .physical-grid {
+        row-gap: 6px;
+    }
+
+    .character-list {
+        gap: 6px;
+    }
+
+    .career-list {
+        row-gap: 6px;
+    }
+
+    .favorites-list {
+        gap: 5px;
+    }
+
+    .bottom-info {
+        margin-top: 7px;
+    }
+
+    .bottom-card {
+        padding: 8px 13px;
+    }
+}
+
+
+/* ==================================================
+   VERY SHORT LAPTOP SCREENS
+================================================== */
+
+@media (max-height: 680px) and (min-width: 701px) {
+
+    .personal-page {
+        padding-top: 8px;
         padding-bottom: 8px;
     }
 
-    .page-intro {
-        margin-bottom: 10px;
+    .personal-intro {
+        margin-bottom: 7px;
     }
 
-    .page-intro h2 {
-        font-size: 28px;
-        margin: 7px 0;
-    }
-
-    .personal-page .glass-card {
-        padding: 12px 16px;
-    }
-
-    .card-heading {
-        margin-bottom: 8px;
-    }
-
-    .about-info {
-        row-gap: 9px;
-    }
-
-    .info-item span {
+    .personal-intro .section-top {
         font-size: 9px;
-        margin-bottom: 3px;
     }
 
-    .info-item p {
+    .personal-intro h1 {
+        font-size: 23px;
+        margin: 3px 0;
+    }
+
+    .personal-intro p {
+        display: none;
+    }
+
+    .personal-layout {
+        gap: 7px;
+    }
+
+    .info-column {
+        gap: 7px;
+    }
+
+    .info-card {
+        padding: 8px 11px;
+    }
+
+    .card-title {
+        margin-bottom: 6px;
+    }
+
+    .card-title h2 {
+        font-size: 14px;
+    }
+
+    .info-card label {
+        font-size: 8px;
+        margin-bottom: 2px;
+    }
+
+    .info-card p {
+        font-size: 10px;
+        line-height: 1.25;
+    }
+
+    .basic-card .info-grid,
+    .physical-grid,
+    .career-list {
+        row-gap: 5px;
+    }
+
+    .character-list {
+        gap: 5px;
+    }
+
+    .favorites-list {
+        gap: 5px;
+    }
+
+    .favorites-list label {
+        font-size: 8px;
+    }
+
+    .favorites-list p {
+        font-size: 10px;
+    }
+
+    .motto {
+        padding-top: 5px;
+    }
+
+    .motto p {
         font-size: 11px;
-        line-height: 1.35;
     }
 
-    .interest-list {
-        gap: 8px;
-    }
-
-    .personal-bottom {
+    .bottom-info {
+        gap: 7px;
         margin-top: 6px;
     }
+
+    .bottom-card {
+        padding: 6px 10px;
+    }
+
+    .bottom-heading {
+        margin-bottom: 4px;
+    }
+
+    .tag-list {
+        gap: 3px;
+    }
+
+    .tag-list span {
+        font-size: 8px;
+        padding: 3px 5px;
+    }
 }
+
+
+/* ==================================================
+   EXTREMELY SHORT LAPTOP SCREENS
+================================================== */
+
+@media (max-height: 580px) and (min-width: 701px) {
+
+    .personal-intro h1 {
+        font-size: 19px;
+    }
+
+    .info-card {
+        padding: 6px 8px;
+    }
+
+    .info-card label {
+        font-size: 7px;
+    }
+
+    .info-card p {
+        font-size: 8px;
+    }
+
+    .favorites-list {
+        gap: 3px;
+    }
+
+    .favorites-list label {
+        font-size: 7px;
+    }
+
+    .favorites-list p {
+        font-size: 8px;
+    }
+}
+
 
 /* ==================================================
    TABLET AND MOBILE
@@ -420,64 +665,113 @@
 
     .personal-page {
         height: auto;
-        min-height: calc(100vh - 100px);
+        min-height: calc(100vh - 72px);
+
+        padding: 35px 6vw 35px;
+
         overflow: visible;
-        padding: 45px 6vw 35px;
-        justify-content: flex-start;
     }
 
-    .page-intro {
-        margin-bottom: 25px;
+    .personal-intro {
+        margin-bottom: 22px;
     }
 
-    .page-intro h2 {
-        font-size: 29px;
+    .personal-intro h1 {
+        font-size: 27px;
     }
 
-    .personal-grid {
-        display: grid;
-        grid-template-rows: 1.15fr 0.85fr;
-        flex: none;
-    }
-
-    .about-card,
-    .education-card,
-    .skills-card,
-    .interests-card {
-        grid-column: auto;
-        grid-row: auto;
-        min-height: auto;
-    }
-
-    .personal-page .glass-card {
-        padding: 22px;
-    }
-
-    .about-info {
-        grid-template-columns: 1fr;
-        row-gap: 13px;
-    }
-
-    .info-item span {
-        font-size: 10px;
-    }
-
-    .info-item p {
+    .personal-intro p {
         font-size: 12px;
         line-height: 1.5;
     }
 
-    .education-content p,
-    .interest-item p {
+    .personal-layout {
+        display: flex;
+        flex-direction: column;
+
+        overflow: visible;
+        gap: 12px;
+    }
+
+    .info-column {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .info-card {
+        flex: none !important;
+        height: auto;
+        padding: 18px;
+    }
+
+    .basic-card .info-grid,
+    .physical-grid {
+        row-gap: 13px;
+    }
+
+    .info-card label {
+        font-size: 9px;
+    }
+
+    .info-card p {
+        font-size: 12px;
+        line-height: 1.45;
+    }
+
+    .career-list {
+        grid-template-columns: 1fr;
+    }
+
+    .career-list > div:nth-child(4),
+    .career-list > div:nth-child(6),
+    .career-list > div:nth-child(7) {
+        grid-column: span 1;
+    }
+
+    .favorites-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .favorites-list p {
         font-size: 12px;
     }
 
-    .skill-tags span {
-        font-size: 12px;
+    .bottom-info {
+        grid-template-columns: 1fr;
+        margin-top: 12px;
     }
 
-    .personal-bottom {
-        margin-top: 25px;
-        text-align: center;
+    .bottom-card {
+        padding: 16px;
+    }
+}
+
+
+/* ==================================================
+   SMALL MOBILE SCREENS
+================================================== */
+
+@media (max-width: 420px) {
+
+    .personal-page {
+        padding-left: 5vw;
+        padding-right: 5vw;
+    }
+
+    .basic-card .info-grid,
+    .physical-grid,
+    .favorites-list {
+        grid-template-columns: 1fr;
+    }
+
+    .personal-intro h1 {
+        font-size: 25px;
+    }
+
+    .info-card {
+        padding: 16px;
     }
 }
